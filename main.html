@@ -194,6 +194,48 @@
             font-size: 14px;
             text-align: center;
         }
+        /* --- АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ ПРИСТРОЇВ --- */
+@media (max-width: 768px) {
+    /* Перетворюємо бічну панель на верхню шапку */
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        padding: 15px;
+    }
+
+    /* Прибираємо лівий відступ у головного контенту */
+    .main {
+        margin-left: 0;
+        padding: 10px;
+    }
+
+    /* Перебудовуємо сітки з 2-х стовпчиків в 1 стовпчик */
+    div[style*="grid-template-columns: 1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr; gap: 20px;"] {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    /* Оптимізація карток під маленькі екрани */
+    .card {
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    /* Зменшуємо великий шрифт балансу на мобільному */
+    #balance {
+        font-size: 32px !important;
+    }
+
+    /* Адаптуємо картку авторизації */
+    .auth-card {
+        padding: 20px;
+        margin: 15px;
+        max-width: 90%;
+    }
+}
     </style>
 </head>
 <body>
@@ -313,6 +355,11 @@
         const user = document.getElementById('auth-username').value.trim();
         const pass = document.getElementById('auth-password').value.trim();
         const msg = document.getElementById('auth-msg');
+        if (!validateUsername(user)) {
+    msg.style.color = "var(--danger)";
+    msg.innerText = "Ім'я може містити тільки букви (укр/англ/рос та інші алфавіти)";
+    return;
+}
 
         if (!user || !pass) {
             msg.style.color = "var(--danger)";
@@ -343,6 +390,11 @@
             }
         }
     }
+    function validateUsername(name) {
+    // дозволяє: англ, укр, рос, інші Unicode букви + пробіл
+    const regex = /^[\p{L} ]+$/u;
+    return regex.test(name);
+}
 
     function initSession() {
         document.getElementById('auth-screen').style.display = 'none';
